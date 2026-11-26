@@ -1,0 +1,99 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Análisis WPA2 · Jaime Santana</title><style>body{font:17px/1.65 system-ui,sans-serif;color:#183148;background:#edf2f7;margin:0}main{max-width:960px;margin:auto;background:white;padding:48px}h1{font-size:36px;line-height:1.2}h2{margin-top:38px;color:#16486a}img{max-width:100%;height:auto}table{border-collapse:collapse;width:100%;font-size:15px}td,th{border:1px solid #cfdae4;padding:10px;text-align:left}th{background:#eaf1f7}code{background:#eef3f7;padding:2px 5px}pre{font-family:inherit}@media(max-width:650px){main{padding:22px}h1{font-size:28px}}@media print{body{background:white}main{padding:0}h2{break-after:avoid}img,table{break-inside:avoid}}</style><main><pre style="white-space:pre-wrap"># Análisis de un intercambio WPA2 con Kali Linux y Wireshark
+
+**Autor:** Jaime Santana · **Fecha de práctica:** 26 de noviembre de 2026  
+**Estado:** captura y análisis inicial completados; evaluación de contraseña pendiente.
+
+## Resumen
+
+Realicé una práctica autorizada de observación de tráfico inalámbrico y análisis de un intercambio WPA2 de cuatro mensajes. Utilicé Kali Linux, una Intel Wireless 7260 con controlador iwlwifi, Aircrack-ng y Wireshark. Tras una captura inicial sin paquetes EAPOL reconocibles, identifiqué una secuencia de los mensajes 1, 2, 3 y 4 entre el mismo punto de acceso y el mismo cliente.
+
+El resultado demuestra observación y análisis del protocolo, no recuperación de una contraseña, acceso obtenido ni una vulnerabilidad confirmada.
+
+## Alcance y confidencialidad
+
+El participante declaró contar con autorización para auditar una red específica. La autorización no se verificó documentalmente en este informe. Se usaron los alias RED-AUTORIZADA, AP-A y CLIENTE-A para omitir nombres de la organización, SSID y direcciones MAC reales. Otros puntos de acceso observados quedaron fuera del caso publicado.
+
+Las figuras adjuntas son reconstrucciones educativas basadas en las fotografías aportadas, no capturas originales de Wireshark. No incluyen los archivos de tráfico ni imágenes de la oficina. Una autorización para realizar pruebas no implica autorización para publicar fotografías o información interna identificable.
+
+## Objetivo
+
+Comprender la diferencia entre detectar un punto de acceso, guardar tráfico, observar EAPOL e identificar los cuatro mensajes de un intercambio WPA2. Practicar la selección del BSSID y canal correctos y la conservación de evidencias.
+
+## Entorno
+
+| Componente | Evidencia observada |
+|---|---|
+| Sistema | Kali Linux, según el participante |
+| Adaptador | Intel Wireless 7260 (rev c3) |
+| Controlador | iwlwifi |
+| Interfaz cliente / monitor | wlan0 / wlan0mon |
+| Herramientas | airmon-ng, airodump-ng, Wireshark |
+| Seguridad anunciada del objetivo | WPA2, CCMP, PSK |
+| Canal del AP analizado | 6 |
+
+## Procedimiento realizado
+
+1. Se consultaron las interfaces y capacidades con `iw dev` e `iw list`. El controlador anunció modo monitor; esto no acredita capacidad de inyección.
+2. Se detuvieron servicios que podían interferir mediante `sudo airmon-ng check kill` y se activó el modo monitor con `sudo airmon-ng start wlan0`. Esta preparación puede interrumpir la conectividad del equipo.
+3. Se observó el entorno con `sudo airodump-ng wlan0mon`. Se distinguió el nombre de red (SSID) del identificador del AP (BSSID).
+4. Se seleccionó un BSSID autorizado y su canal, guardando la captura con un prefijo de archivo. Se comprobó que el mismo SSID aparecía en varios AP y canales; cambiar solo el canal no selecciona otro BSSID.
+5. Se abrió la captura guardada en Wireshark y se aplicó el filtro de visualización `eapol`.
+6. Se comparó una captura inicial sin EAPOL reconocido con la captura final, que mostraba mensajes de los cuatro pasos entre AP-A y CLIENTE-A.
+
+Las fotografías no permiten determinar cómo se provocaron todas las reconexiones. No se afirma que se haya realizado desautenticación, inyección ni un ataque de diccionario.
+
+## Evidencias seleccionadas
+
+![Comparación entre captura inicial y final](figura_01.svg)</pre><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMDAwIiBoZWlnaHQ9IjM0MCIgdmlld0JveD0iMCAwIDEwMDAgMzQwIj48cmVjdCB3aWR0aD0iMTAwMCIgaGVpZ2h0PSIzNDAiIHJ4PSIyMCIgZmlsbD0iIzEwMjQzOCIvPjxnIGZvbnQtZmFtaWx5PSJBcmlhbCxzYW5zLXNlcmlmIiBmaWxsPSIjZjJmNmZhIj48dGV4dCB4PSIzNSIgeT0iNDgiIGZvbnQtc2l6ZT0iMjUiIGZvbnQtd2VpZ2h0PSJib2xkIj5EZSBndWFyZGFyIHRyw6FmaWNvIGEgcmVjb25vY2VyIEVBUE9MPC90ZXh0PjxyZWN0IHg9IjM1IiB5PSI4MCIgd2lkdGg9IjQ1MCIgaGVpZ2h0PSIxODUiIHJ4PSIxMiIgZmlsbD0iIzIwM2M1NSIvPjxyZWN0IHg9IjUxMCIgeT0iODAiIHdpZHRoPSI0NTUiIGhlaWdodD0iMTg1IiByeD0iMTIiIGZpbGw9IiMyMDNjNTUiLz48dGV4dCB4PSI2MCIgeT0iMTIwIiBmb250LXNpemU9IjIyIj5DYXB0dXJhIGluaWNpYWw8L3RleHQ+PHRleHQgeD0iNjAiIHk9IjE2NSIgZm9udC1zaXplPSIzMCI+MzMwIHBhcXVldGVzPC90ZXh0Pjx0ZXh0IHg9IjYwIiB5PSIyMDciIGZvbnQtc2l6ZT0iMjQiIGZpbGw9IiNmZmM5OGMiPjAgY29pbmNpZGVuY2lhcyBFQVBPTDwvdGV4dD48dGV4dCB4PSI2MCIgeT0iMjQyIiBmb250LXNpemU9IjE3Ij5TaW4gaW50ZXJjYW1iaW8gRUFQT0wgcmVjb25vY2lkbzwvdGV4dD48dGV4dCB4PSI1MzUiIHk9IjEyMCIgZm9udC1zaXplPSIyMiI+Q2FwdHVyYSBmaW5hbDwvdGV4dD48dGV4dCB4PSI1MzUiIHk9IjE2NSIgZm9udC1zaXplPSIzMCI+Ni45MjggcGFxdWV0ZXM8L3RleHQ+PHRleHQgeD0iNTM1IiB5PSIyMDciIGZvbnQtc2l6ZT0iMjQiIGZpbGw9IiM4Y2U2YzAiPjM0IGNvaW5jaWRlbmNpYXMgRUFQT0w8L3RleHQ+PHRleHQgeD0iNTM1IiB5PSIyNDIiIGZvbnQtc2l6ZT0iMTciPkluY2x1eWUgbGEgc2VjdWVuY2lhIGRlIG1lbnNhamVzIDHigJM0PC90ZXh0Pjx0ZXh0IHg9IjM1IiB5PSIzMjAiIGZvbnQtc2l6ZT0iMTQiIGZpbGw9IiNiNWM4ZDkiPlJlY29uc3RydWNjacOzbiBlZHVjYXRpdmEgYW5vbmltaXphZGEgwrcgYmFzYWRhIGVuIGZvdG9ncmFmw61hcyBkZSBsYSBwcsOhY3RpY2E8L3RleHQ+PC9nPjwvc3ZnPg=="/><pre style="white-space:pre-wrap">
+
+**Figura 1.** En la primera captura se observaron 330 paquetes y cero coincidencias con `eapol`. La captura final mostraba 6.928 paquetes y 34 coincidencias. Los contadores no equivalen al número de handshakes.
+
+![Secuencia de cuatro mensajes observada](figura_02.svg)</pre><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMDAwIiBoZWlnaHQ9IjM3MCIgdmlld0JveD0iMCAwIDEwMDAgMzcwIj48cmVjdCB3aWR0aD0iMTAwMCIgaGVpZ2h0PSIzNzAiIHJ4PSIyMCIgZmlsbD0iIzEwMjQzOCIvPjxnIGZvbnQtZmFtaWx5PSJBcmlhbCxzYW5zLXNlcmlmIiBmaWxsPSIjZjJmNmZhIj48dGV4dCB4PSIzNSIgeT0iNDgiIGZvbnQtc2l6ZT0iMjUiIGZvbnQtd2VpZ2h0PSJib2xkIj5DdWF0cm8gbWVuc2FqZXMgZW50cmUgZWwgbWlzbW8gQVAgeSBjbGllbnRlPC90ZXh0PjxyZWN0IHg9IjM1IiB5PSI5NyIgd2lkdGg9IjkzMCIgaGVpZ2h0PSI0MyIgcng9IjYiIGZpbGw9IiMyMDNjNTUiLz48dGV4dCB4PSI1NSIgeT0iMTI1IiBmb250LXNpemU9IjIxIj5QYXF1ZXRlIDgxNzwvdGV4dD48dGV4dCB4PSIyNjUiIHk9IjEyNSIgZm9udC1zaXplPSIyMSI+QVAtQSDihpIgQ0xJRU5URS1BPC90ZXh0Pjx0ZXh0IHg9IjY5MCIgeT0iMTI1IiBmb250LXNpemU9IjIxIiBmaWxsPSIjOGNlNmMwIj5NZW5zYWplIDEgZGUgNDwvdGV4dD48cmVjdCB4PSIzNSIgeT0iMTUwIiB3aWR0aD0iOTMwIiBoZWlnaHQ9IjQzIiByeD0iNiIgZmlsbD0iIzIwM2M1NSIvPjx0ZXh0IHg9IjU1IiB5PSIxNzgiIGZvbnQtc2l6ZT0iMjEiPlBhcXVldGUgODE5PC90ZXh0Pjx0ZXh0IHg9IjI2NSIgeT0iMTc4IiBmb250LXNpemU9IjIxIj5DTElFTlRFLUEg4oaSIEFQLUE8L3RleHQ+PHRleHQgeD0iNjkwIiB5PSIxNzgiIGZvbnQtc2l6ZT0iMjEiIGZpbGw9IiM4Y2U2YzAiPk1lbnNhamUgMiBkZSA0PC90ZXh0PjxyZWN0IHg9IjM1IiB5PSIyMDMiIHdpZHRoPSI5MzAiIGhlaWdodD0iNDMiIHJ4PSI2IiBmaWxsPSIjMjAzYzU1Ii8+PHRleHQgeD0iNTUiIHk9IjIzMSIgZm9udC1zaXplPSIyMSI+UGFxdWV0ZSA4MjE8L3RleHQ+PHRleHQgeD0iMjY1IiB5PSIyMzEiIGZvbnQtc2l6ZT0iMjEiPkFQLUEg4oaSIENMSUVOVEUtQTwvdGV4dD48dGV4dCB4PSI2OTAiIHk9IjIzMSIgZm9udC1zaXplPSIyMSIgZmlsbD0iIzhjZTZjMCI+TWVuc2FqZSAzIGRlIDQ8L3RleHQ+PHJlY3QgeD0iMzUiIHk9IjI1NiIgd2lkdGg9IjkzMCIgaGVpZ2h0PSI0MyIgcng9IjYiIGZpbGw9IiMyMDNjNTUiLz48dGV4dCB4PSI1NSIgeT0iMjg0IiBmb250LXNpemU9IjIxIj5QYXF1ZXRlIDgyNDwvdGV4dD48dGV4dCB4PSIyNjUiIHk9IjI4NCIgZm9udC1zaXplPSIyMSI+Q0xJRU5URS1BIOKGkiBBUC1BPC90ZXh0Pjx0ZXh0IHg9IjY5MCIgeT0iMjg0IiBmb250LXNpemU9IjIxIiBmaWxsPSIjOGNlNmMwIj5NZW5zYWplIDQgZGUgNDwvdGV4dD48dGV4dCB4PSIzNSIgeT0iMzUwIiBmb250LXNpemU9IjE0IiBmaWxsPSIjYjVjOGQ5Ij5SZWNvbnN0cnVjY2nDs24gZWR1Y2F0aXZhIGFub25pbWl6YWRhIMK3IGJhc2FkYSBlbiBmb3RvZ3JhZsOtYXMgZGUgbGEgcHLDoWN0aWNhPC90ZXh0PjwvZz48L3N2Zz4="/><pre style="white-space:pre-wrap">
+
+**Figura 2.** Transcripción anonimizada de las filas visibles de Wireshark:
+
+| Paquete | Origen | Destino | Interpretación de Wireshark |
+|---|---|---|---|
+| 817 | AP-A | CLIENTE-A | Message 1 of 4 |
+| 819 | CLIENTE-A | AP-A | Message 2 of 4 |
+| 821 | AP-A | CLIENTE-A | Message 3 of 4 |
+| 824 | CLIENTE-A | AP-A | Message 4 of 4 |
+
+![Diferencia entre SSID, BSSID y canal](figura_03.svg)</pre><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMDAwIiBoZWlnaHQ9IjM0MCIgdmlld0JveD0iMCAwIDEwMDAgMzQwIj48cmVjdCB3aWR0aD0iMTAwMCIgaGVpZ2h0PSIzNDAiIHJ4PSIyMCIgZmlsbD0iIzEwMjQzOCIvPjxnIGZvbnQtZmFtaWx5PSJBcmlhbCxzYW5zLXNlcmlmIiBmaWxsPSIjZjJmNmZhIj48dGV4dCB4PSIzNSIgeT0iNDgiIGZvbnQtc2l6ZT0iMjUiIGZvbnQtd2VpZ2h0PSJib2xkIj5VbiBub21icmUgZGUgcmVkLCBkaXN0aW50b3MgcHVudG9zIGRlIGFjY2VzbzwvdGV4dD48dGV4dCB4PSIzNSIgeT0iOTUiIGZvbnQtc2l6ZT0iMjIiPlNTSUQgY29tcGFydGlkbzogUkVELUFVVE9SSVpBREE8L3RleHQ+PHRleHQgeD0iMzUiIHk9IjEzMCIgZm9udC1zaXplPSIxNyIgZmlsbD0iI2I1YzhkOSI+TW9kZWxvIGNvbmNlcHR1YWw7IG5vIHJlcHJlc2VudGEgdW4gaW52ZW50YXJpbyBjb21wbGV0by48L3RleHQ+PHJlY3QgeD0iMzUiIHk9IjE2NSIgd2lkdGg9IjI5MCIgaGVpZ2h0PSIxMDAiIHJ4PSIxMCIgZmlsbD0iIzIwM2M1NSIvPjxyZWN0IHg9IjM1NSIgeT0iMTY1IiB3aWR0aD0iMjkwIiBoZWlnaHQ9IjEwMCIgcng9IjEwIiBmaWxsPSIjMjAzYzU1Ii8+PHJlY3QgeD0iNjc1IiB5PSIxNjUiIHdpZHRoPSIyOTAiIGhlaWdodD0iMTAwIiByeD0iMTAiIGZpbGw9IiMyMDNjNTUiLz48dGV4dCB4PSI2NSIgeT0iMjA1IiBmb250LXNpemU9IjI0Ij5CU1NJRDogQVAtQTwvdGV4dD48dGV4dCB4PSI2NSIgeT0iMjQyIiBmb250LXNpemU9IjIxIj5DYW5hbCA2IMK3IGFuYWxpemFkbzwvdGV4dD48dGV4dCB4PSIzODUiIHk9IjIwNSIgZm9udC1zaXplPSIyNCI+QlNTSUQ6IEFQLUI8L3RleHQ+PHRleHQgeD0iMzg1IiB5PSIyNDIiIGZvbnQtc2l6ZT0iMjEiPkNhbmFsIDE8L3RleHQ+PHRleHQgeD0iNzA1IiB5PSIyMDUiIGZvbnQtc2l6ZT0iMjQiPkJTU0lEOiBBUC1DPC90ZXh0Pjx0ZXh0IHg9IjcwNSIgeT0iMjQyIiBmb250LXNpemU9IjIxIj5DYW5hbCAxMTwvdGV4dD48dGV4dCB4PSIzNSIgeT0iMzIwIiBmb250LXNpemU9IjE0IiBmaWxsPSIjYjVjOGQ5Ij5SZWNvbnN0cnVjY2nDs24gZWR1Y2F0aXZhIGFub25pbWl6YWRhIMK3IGJhc2FkYSBlbiBmb3RvZ3JhZsOtYXMgZGUgbGEgcHLDoWN0aWNhPC90ZXh0PjwvZz48L3N2Zz4="/><pre style="white-space:pre-wrap">
+
+**Figura 3.** Modelo conceptual: un mismo SSID puede estar anunciado por varios BSSID en distintos canales. Los alias AP-A/B/C no representan un inventario completo.
+
+## Interpretación
+
+En WPA2-Personal, los cuatro mensajes permiten derivar e instalar claves de sesión a partir de material compartido y valores intercambiados. La contraseña no viaja en texto claro en este intercambio. El mensaje 1 aporta, entre otros campos, el nonce del autenticador; el mensaje 2 aporta el nonce del cliente y un MIC; el mensaje 3 distribuye material de claves protegido y el mensaje 4 confirma esa fase del intercambio.
+
+Las filas visibles son compatibles con una secuencia completa. La correspondencia criptográfica de los mensajes, sus contadores de repetición y la validez del MIC no se verificaron sobre el archivo original en este informe: el análisis disponible se basó en fotografías. Tampoco se verificó acceso posterior a servicios de la red.
+
+## Dificultades y aprendizajes
+
+- **Conservación de archivos:** una primera captura se eliminó con un comodín de `rm`. Se identificó la necesidad de separar sesiones y conservar copias antes de limpiar.
+- **Selección del objetivo:** hubo confusión entre dos SSID de la organización. Se corrigió comprobando el BSSID; una red accesible para un empleado no queda automáticamente autorizada para auditoría.
+- **Recepción:** se observó otro AP con señal de aproximadamente −84 dBm. Se regresó a un AP con mejor recepción; una señal débil puede producir pérdida de tramas.
+- **Momento de captura:** un cliente conectado no implica que se esté autenticando durante la ventana observada.
+- **Lectura de resultados:** múltiples mensajes EAPOL o retransmisiones no equivalen a múltiples intercambios completos.
+
+## Resultado y límites
+
+**Completado:** identificación del adaptador, preparación de captura, selección de AP y canal, conservación de una captura final, uso del filtro EAPOL e identificación visual de los mensajes 1–4.
+
+**Pendiente:** revisión del archivo original, comprobación detallada de contadores y retransmisiones, hash y tamaño del archivo, registro de hora/zona y cierre del alcance por escrito. La evaluación de contraseña fue declarada dentro del alcance, pero no se ha ejecutado ni documentado en este caso. No se realizaron aquí pruebas de WPS ni una evaluación integral de la red.
+
+No se asigna severidad ni se declara una vulnerabilidad a partir de la presencia del handshake: es parte del funcionamiento normal del protocolo.
+
+## Mejoras para la siguiente sesión
+
+Crear una carpeta por sesión; mantener una copia de trabajo y otra de respaldo; registrar comandos y errores; calcular SHA-256 del archivo conservado; documentar inicio y fin de la práctica; restaurar el modo cliente y comprobar la conectividad. Registrar los valores reales en un expediente privado, sin inventarlos en la versión pública.
+
+## Texto breve para el portafolio
+
+Práctica autorizada de análisis Wi-Fi con Kali Linux y Wireshark. Identifiqué el adaptador y sus capacidades, seleccioné el AP y canal de trabajo, guardé tráfico y analicé paquetes EAPOL hasta reconocer los cuatro mensajes de un intercambio WPA2. Documenté limitaciones de la evidencia, errores de captura y medidas para conservar archivos, diferenciando una autenticación observable de una vulnerabilidad confirmada.
+
+## Procedencia
+
+El caso se redactó a partir de las fotografías de terminal y Wireshark aportadas por el participante y del procedimiento narrado durante la sesión. No se recibió el archivo `.cap` original. Las figuras son reconstrucciones y no deben presentarse como capturas originales. Los identificadores privados fueron omitidos deliberadamente.
+</pre></main></html>

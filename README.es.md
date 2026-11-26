@@ -14,7 +14,11 @@ Mi objetivo es construir una base sólida en análisis de seguridad, evaluación
 | [Evaluaciones de seguridad](evaluaciones-de-seguridad/) | Ejercicios académicos de vulnerabilidades y riesgos | Documentación en preparación |
 | [Análisis de amenazas](analisis-de-amenazas/) | Superficies de ataque, ingeniería social y escenarios de riesgo | Documentación en preparación |
 | [SQL y Linux](sql-y-linux/) | Consultas y comandos aplicados a la seguridad | Evidencias pendientes |
-| [Laboratorios prácticos](laboratorios/) | Entornos autorizados y hallazgos técnicos | Evidencias pendientes |
+| [Laboratorios prácticos](laboratorios/) | Entornos autorizados y hallazgos técnicos | Primer caso documentado: análisis WPA2 |
+
+## Práctica destacada
+
+[Análisis del intercambio WPA2 — 26 de noviembre de 2026](laboratorios/2026-11-26-analisis-wpa2/): captura autorizada y análisis de EAPOL con figuras educativas anonimizadas. Evaluación de contraseña pendiente; no se afirma recuperación de claves ni vulnerabilidad confirmada.
 
 ## Habilidades en desarrollo
 - Identificación de vulnerabilidades y evaluación cualitativa de riesgos
