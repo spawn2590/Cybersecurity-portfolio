@@ -15,11 +15,12 @@ Mi objetivo es construir una base sólida en análisis de seguridad, evaluación
 | [Análisis de amenazas](analisis-de-amenazas/) | Superficies de ataque, ingeniería social y escenarios de riesgo | Documentación en preparación |
 | [Respuesta ante incidentes](respuesta-ante-incidentes/) | Documentación y ejercicios de respuesta ante incidentes | [Diario de ransomware documentado](respuesta-ante-incidentes/diario-gestor-incidentes-ransomware.md) |
 | [SQL y Linux](sql-y-linux/) | Consultas y comandos aplicados a la seguridad | Evidencias pendientes |
-| [Laboratorios prácticos](laboratorios/) | Entornos autorizados y hallazgos técnicos | [Análisis WPA2 documentado](laboratorios/2026-11-26-analisis-wpa2/) |
+| [Laboratorios prácticos](laboratorios/) | Entornos autorizados y hallazgos técnicos | [Análisis WPA2](laboratorios/2026-11-26-analisis-wpa2/) · [Análisis DNS/TCP/TLS](laboratorios/2026-12-22-analisis-dns-tcp-tls/) |
 
 ## Prácticas destacadas
 
 - [Análisis del intercambio WPA2 — 26 de noviembre de 2026](laboratorios/2026-11-26-analisis-wpa2/): captura autorizada y análisis de EAPOL con figuras educativas anonimizadas. Evaluación de contraseña pendiente; no se afirma recuperación de claves ni vulnerabilidad confirmada.
+- [Análisis de tráfico DNS, TCP y TLS — 22 de diciembre de 2026](laboratorios/2026-12-22-analisis-dns-tcp-tls/): práctica personal en Kali con consultas DNS, curl, tcpdump y Wireshark. Se documentan observaciones iniciales de paquetes y resultados de consola; queda pendiente validar el PCAP original con capinfos/tshark.
 - [Diario del gestor de incidentes — ransomware en una clínica](respuesta-ante-incidentes/diario-gestor-incidentes-ransomware.md): escenario académico bilingüe en el que se documentan las 5 W. Está identificado como simulación, no como respuesta a un incidente real.
 
 ## Habilidades en desarrollo
