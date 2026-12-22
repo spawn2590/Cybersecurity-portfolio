@@ -1,0 +1,30 @@
+# Evidencia de paquetes compartida / Shared packet evidence
+
+La siguiente lista fue copiada por el estudiante desde Wireshark. Se conserva como evidencia textual de los 22 registros compartidos; no representa una validación independiente del archivo PCAP.
+
+The following list was copied by the student from Wireshark. It is preserved as textual evidence of the 22 records shared; it is not an independent validation of the PCAP file.
+
+```text
+1  0.000000  104.26.0.205  10.0.2.15  TLSv1.2  94   Application Data
+2  0.041691  10.0.2.15  104.26.0.205  TCP  54   49908 → 443 [ACK] Seq=1 Ack=41 Win=65535 Len=0
+3  0.716990  104.26.0.205  10.0.2.15  TLSv1.2  94   Application Data
+4  0.757695  10.0.2.15  104.26.0.205  TCP  54   49924 → 443 [ACK] Seq=1 Ack=41 Win=65535 Len=0
+5  10.509776  10.0.2.15  10.0.2.3  DNS  71   Standard query 0x6bb7 A example.com
+6  10.572293  10.0.2.3  10.0.2.15  DNS  103  Standard query response 0x6bb7 A example.com A 104.20.23.154 A 172.66.147.243
+7  10.578720  10.0.2.15  10.0.2.3  DNS  71   Standard query 0x2caa A example.com
+8  10.578738  10.0.2.15  10.0.2.3  DNS  71   Standard query 0xad63 AAAA example.com
+9  10.579169  10.0.2.3  10.0.2.15  DNS  103  Standard query response 0x2caa A example.com A 104.20.23.154 A 172.66.147.243
+10 10.633847  10.0.2.3  10.0.2.15  DNS  127  Standard query response 0xad63 AAAA example.com AAAA 2606:4700:10::6814:179a AAAA 2606:4700:10::ac42:93f3
+11 10.634199  fec0::213e:3533:2c13:e5b3  2606:4700:10::6814:179a  TCP 94  51224 → 443 [SYN]
+12 10.634493  10.0.2.15  104.20.23.154  TCP 74  58604 → 443 [SYN]
+13 10.664192  104.20.23.154  10.0.2.15  TCP 60  443 → 58604 [SYN, ACK]
+14 10.664217  10.0.2.15  104.20.23.154  TCP 54  58604 → 443 [ACK]
+15 10.665477  10.0.2.15  104.20.23.154  TCP 1514  58604 → 443 [ACK] Len=1460 [TCP PDU reassembled in 16]
+16 10.665480  10.0.2.15  104.20.23.154  TLSv1.3 289  Client Hello (SNI=example.com)
+17 10.665641  104.20.23.154  10.0.2.15  TCP 60  443 → 58604 [ACK]
+18 10.665643  104.20.23.154  10.0.2.15  TCP 60  443 → 58604 [ACK]
+19 10.696170  104.20.23.154  10.0.2.15  TLSv1.3 1454  Server Hello, Change Cipher Spec
+20 10.696210  10.0.2.15  104.20.23.154  TCP 54  58604 → 443 [ACK]
+21 10.696558  104.20.23.154  10.0.2.15  TCP 1454  443 → 58604 [PSH, ACK] Len=1400
+22 10.696565  10.0.2.15  104.20.23.154  TCP 54  58604 → 443 [ACK]
+```
